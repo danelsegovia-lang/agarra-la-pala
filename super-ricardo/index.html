@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#191024">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='27' font-size='27'%3E%F0%9F%95%BA%3C/text%3E%3C/svg%3E">
+  <title>Super Ricardo Milos</title>
+  <style>
+    :root{color-scheme:dark;--cream:#fff6d8;--gold:#ffcf54;--pink:#ff83bd;--muted:#c1b6cf}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#563a68,#1b1425 57%,#0d0b12);color:var(--cream);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+    button{font:inherit;color:inherit;cursor:pointer}
+    .hidden{display:none!important}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(13px,3vw,34px);background:#100d18d9;border-bottom:1px solid #fff2}
+    .brand{display:flex;align-items:center;gap:10px}
+    .mark{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;color:#29132a;font-weight:1000;font-size:23px;background:linear-gradient(145deg,#ffe27c,#ff8fb5);box-shadow:0 0 24px #ffb84a44}
+    .brand strong{display:block;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+    .brand small{display:block;color:#b9a9c5;font-size:9px;letter-spacing:.17em}
+    .record{color:#ffd86f;font-size:11px;font-weight:800}
+    .btn,.primary{border:1px solid #fff3;border-radius:11px;padding:9px 13px;background:#ffffff0b;transition:.16s}
+    .btn:hover{border-color:#ffcf5480;background:#ffcf5412}
+    .primary{border:0;padding:12px 19px;color:#281526;font-weight:950;background:linear-gradient(120deg,#ffe277,#ff9f93);box-shadow:0 8px 26px #ffb54a30}
+    .primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
+    main{width:min(1120px,100%);margin:0 auto;padding:clamp(12px,3vw,28px)}
+    .hero,.panel,.game-panel,.modal-card,.end-card{border:1px solid #fff2;border-radius:19px;background:linear-gradient(145deg,#30223b,#1a1524);box-shadow:0 24px 70px #0005}
+    .hero{display:grid;grid-template-columns:1.04fr .96fr;min-height:440px;overflow:hidden}
+    .copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(23px,5vw,52px)}
+    .tag{font-weight:900;color:#ffd76b;font-size:11px;letter-spacing:.19em;text-transform:uppercase}
+    h1{font-size:clamp(40px,7vw,72px);line-height:.93;letter-spacing:-.06em;margin:12px 0}
+    .copy p{color:#d0c3d2;max-width:510px}
+    .story{padding:10px 12px;border-left:3px solid #ff9a94;background:#fff1;color:#ffe7c0;border-radius:0 9px 9px 0;font-size:12px}
+    .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+    .hero-art{position:relative;display:grid;place-items:center;min-height:320px;background:radial-gradient(circle at 50% 58%,#ffb35544,transparent 58%),linear-gradient(160deg,#493052,#241c34)}
+    .hero-art:before{content:"";position:absolute;inset:auto -12% -28% -12%;height:56%;border-radius:50% 50% 0 0;background:repeating-linear-gradient(90deg,#ffcf5422 0 2px,transparent 2px 48px),linear-gradient(#ec8e5433,#412d37)}
+    .hero-img{position:relative;z-index:1;width:min(56%,250px);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 10px 24px #000a);animation:bob 1.8s ease-in-out infinite alternate}
+    @keyframes bob{to{transform:translateY(-12px) rotate(2deg)}}
+    .sticker{position:absolute;z-index:2;right:9%;top:13%;padding:8px 11px;background:#ffdf75;color:#341a30;border-radius:11px;transform:rotate(8deg);font-weight:1000;font-size:13px;box-shadow:0 5px 0 #ca745c}
+    .under{display:grid;grid-template-columns:1fr .8fr;gap:14px;margin-top:14px}
+    .panel{padding:15px 17px}
+    .panel h2{margin:0 0 9px;font-size:13px;letter-spacing:.07em;color:#ffe096}
+    .panel p{margin:0;color:#c4b8cc;font-size:11px}
+    .level-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-top:11px}
+    .level{height:31px;border:1px solid #fff2;border-radius:8px;background:#fff1;color:#d4c7d7;font-weight:850;font-size:10px}
+    .level:hover:not(:disabled),.level.current{background:#ffcf5425;border-color:#ffd46c;color:#ffe98e}
+    .level:disabled{opacity:.3;cursor:not-allowed}
+    .muted{color:#afa2bd;font-size:11px}
+    .game-panel{overflow:hidden}
+    .hud{display:grid;grid-template-columns:1fr auto auto auto;gap:12px;align-items:center;padding:11px 13px;border-bottom:1px solid #fff2}
+    .bar-wrap{min-width:0}.bar-label{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#cfc2d5;font-weight:850;margin-bottom:4px}
+    .bar{height:7px;border-radius:8px;background:#fff2;overflow:hidden}.bar i{display:block;width:0;height:100%;background:linear-gradient(90deg,#ffb954,#ff76a7);transition:width .1s}
+    .hud-number{text-align:center;font-weight:950;font-size:15px;white-space:nowrap}.hud-number small{display:block;font-size:8px;color:#b4a9bf;letter-spacing:.12em}
+    .canvas-wrap{position:relative;background:#21172e;line-height:0}canvas{display:block;width:100%;height:auto;aspect-ratio:960/540;touch-action:none}
+    .mobile{position:absolute;left:0;right:0;bottom:12px;display:none;justify-content:space-between;padding:0 11px;pointer-events:none}
+    .mobile div{display:flex;gap:7px;pointer-events:auto}.touch{width:53px;height:50px;border-radius:15px;border:1px solid #fff5;background:#261b39bb;font-size:20px;font-weight:900;touch-action:none;backdrop-filter:blur(5px)}
+    .touch.jump{width:76px;background:#ffd36ddd;color:#301c2c;font-size:11px}
+    .game-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;color:#b9adbf;font-size:10px}
+    .modal,.overlay{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:15px;background:#08050dc9;backdrop-filter:blur(7px)}
+    .modal-card,.end-card{width:min(450px,100%);padding:24px}
+    .modal-card h2,.end-card h2{margin:0 0 10px;font-size:25px}
+    .modal-card p,.end-card p{color:#c3b6ca;font-size:12px}
+    .end-card{text-align:center}.end-card .emoji{font-size:50px}
+    .settings{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:17px 0}
+    input[type=range]{accent-color:#ffc957}
+    .troll-flash{position:fixed;inset:0;z-index:8;pointer-events:none;display:grid;place-items:center;color:#fff4b4;font-weight:1000;font-size:clamp(28px,6vw,62px);text-shadow:0 4px 0 #8e3158,0 0 25px #ff5f92;opacity:0}
+    .troll-flash.show{animation:troll .9s ease-out}
+    @keyframes troll{0%{opacity:0;transform:scale(.3) rotate(-12deg)}20%{opacity:1;transform:scale(1.12) rotate(5deg)}75%{opacity:1}100%{opacity:0;transform:scale(.8) rotate(-4deg)}}
+    .shake{animation:shake .4s linear}@keyframes shake{25%{transform:translate(5px,-2px)}50%{transform:translate(-5px,3px)}75%{transform:translate(2px,2px)}}
+    @media(max-width:720px){.hero{grid-template-columns:1fr}.copy{padding:25px 22px 10px}.hero-art{min-height:240px}.hero-img{width:43%}.under{grid-template-columns:1fr}.level-grid{grid-template-columns:repeat(10,minmax(25px,1fr))}.mobile{display:flex}.hud{grid-template-columns:1fr auto auto}.hud-number:nth-of-type(3){display:none}.record{display:none}.brand strong{font-size:11px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><div class="mark">R</div><div><strong>Super Ricardo Milos</strong><small>PLATAFORMAS, RITMO Y TRÁMITES ABSURDOS</small></div></div>
+    <div style="display:flex;align-items:center;gap:10px"><span class="record">RÉCORD <span id="best-top">0</span> m</span><button class="btn" id="sound">♫ Sonido</button></div>
+  </header>
+  <main>
+    <section id="menu">
+      <div class="hero">
+        <div class="copy">
+          <div class="tag">Una epopeya administrativamente ridícula</div>
+          <h1>SUPER<br>RICARDO<br>MILOS</h1>
+          <div class="story">El Ministerio del Baile confiscó los zapatos legendarios de Ricardo por el formulario 50-B. Recupera los 50 sellos, derrota al Notario Supremo y llega a la fiesta antes de que pongan música de ascensor.</div>
+          <p>Corre, salta, rebota y sospecha de absolutamente todo. Hay cincuenta niveles y el suelo no siempre cumple su contrato.</p>
+          <div class="actions"><button class="primary" id="play">▶ JUGAR NIVEL 1</button><button class="btn" id="options">⚙ Opciones</button></div>
+          <div class="muted" style="margin-top:12px">Progreso guardado en este dispositivo · <b id="progress-label">0 / 50 niveles</b></div>
+        </div>
+        <div class="hero-art"><img class="hero-img" src="assets/ricardo.png" alt="Ricardo Milos"><div class="sticker">50 NIVELES<br>0 SENTIDO</div></div>
+      </div>
+      <div class="under">
+        <div class="panel"><h2>ELIGE TU NIVEL</h2><p>Se desbloquean al llegar a la meta. Cada mundo añade más trampas y menos respeto por las leyes de la física.</p><div class="level-grid" id="level-grid"></div></div>
+        <div class="panel"><h2>CONTROLES</h2><p><b>A / D</b> o <b>← / →</b>: moverse · <b>Espacio / ↑ / W</b>: saltar · <b>P / Esc</b>: pausa</p><p style="margin-top:9px">Móvil: botones táctiles. Pisa a los enemigos desde arriba. Las monedas falsas son una falta de respeto.</p></div>
+      </div>
+    </section>
+    <section id="game" class="hidden">
+      <div class="game-panel">
+        <div class="hud"><div class="bar-wrap"><div class="bar-label"><span id="level-title">Nivel 1</span><span id="goal-label">META · 0%</span></div><div class="bar"><i id="progress"></i></div></div><div class="hud-number"><small>VIDAS</small><span id="lives">♥♥♥</span></div><div class="hud-number"><small>SELLOS</small><span id="coins">0</span> ✦</div><button class="btn" id="pause">Ⅱ</button></div>
+        <div class="canvas-wrap" id="canvas-wrap"><canvas id="world" width="960" height="540" aria-label="Plataformas de Super Ricardo Milos"></canvas><div class="mobile"><div><button class="touch" data-move="-1">◀</button><button class="touch" data-move="1">▶</button></div><div><button class="touch jump" id="jump-touch">SALTAR</button></div></div></div>
+        <div class="game-foot"><span id="hint">¡Recupera los zapatos!</span><button class="btn" id="menu-btn">⌂ Menú</button></div>
+      </div>
+    </section>
+  </main>
+  <div class="modal hidden" id="options-modal"><div class="modal-card"><h2>Opciones</h2><div class="settings"><label for="volume">Volumen</label><input id="volume" type="range" min="0" max="1" step=".05" value=".45"></div><p>Los efectos graciosos se generan aquí mismo con sonidos originales; no se descargan efectos de YouTube.</p><button class="btn" id="close-options">Cerrar</button></div></div>
+  <div class="overlay hidden" id="end"><div class="end-card"><div class="emoji" id="end-emoji">🎉</div><h2 id="end-title">¡Nivel superado!</h2><p id="end-copy"></p><div class="actions" style="justify-content:center"><button class="primary" id="next">SIGUIENTE NIVEL</button><button class="btn" id="retry">REINTENTAR</button><button class="btn" id="to-menu">MENÚ</button></div></div></div>
+  <div class="troll-flash" id="troll-flash">¡TROLEADO!</div>
+  <script>
+  (() => {
+    "use strict";
+    const canvas=document.querySelector("#world"),ctx=canvas.getContext("2d"),wrap=document.querySelector("#canvas-wrap");
+    const W=canvas.width,H=canvas.height,T=42,GROUND=H-78,KEYS=new Set();
+    const savedKey="super-ricardo-progress-v1";
+    let bestLevel=1,bestDistance=0,volume=.45,muted=false;
+    try{const s=JSON.parse(localStorage.getItem(savedKey)||"{}");bestLevel=Math.max(1,Math.min(51,Number(s.level)||1));bestDistance=Number(s.best)||0;volume=Number(s.volume??.45);muted=s.muted===true}catch{}
+    const ricardo=new Image();ricardo.src="assets/ricardo.png";
+    let selected=1,level=1,scene="menu",paused=false,finished=false;
+    let worldWidth=0,camera=0,platforms=[],hazards=[],enemies=[],coins=[],trolls=[],particles=[];
+    let player={},distance=0,coinsGot=0,lives=3,elapsed=0,flashTimer=0,shake=0,jumpQueued=false;
+    let boss=null,bossHits=0,checkpoint=0,frameTime=0,audio=null;
+    const levelNames=["La oficina del baile","Pasillo de los sellos","La fotocopiadora infinita","Archivo de la vergüenza","Ascensor horizontal","La planta baja que sube","Sótano de gelatina","El túnel del papeleo","Pasarela de los patos","El primer auditor"];
+    const byId=id=>document.getElementById(id);
+    function save(){localStorage.setItem(savedKey,JSON.stringify({level:bestLevel,best:bestDistance,volume,muted}));}
+    function refreshMenu(){
+      byId("best-top").textContent=Math.floor(bestDistance);byId("progress-label").textContent=`${bestLevel-1} / 50 niveles completados`;
+      const grid=byId("level-grid");grid.replaceChildren();
+      for(let i=1;i<=50;i++){const b=document.createElement("button");b.className="level"+(i===selected?" current":"");b.textContent=i;b.disabled=i>Math.min(50,bestLevel);b.title=i<=bestLevel?`Jugar nivel ${i}`:"Completa el nivel anterior para desbloquearlo";b.addEventListener("click",()=>startLevel(i));grid.append(b);}
+      byId("play").textContent=`▶ JUGAR NIVEL ${Math.min(50,bestLevel)}`;
+      byId("sound").textContent=muted?"♫ Silencio":"♫ Sonido";
+      byId("volume").value=volume;
+    }
+    function initAudio(){if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audio=new AC()}if(audio?.state==="suspended")audio.resume()}
+    function tone(f=440,d=.1,type="sine",a=.07){if(muted||volume<=0)return;initAudio();if(!audio)return;const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(Math.max(.001,a*volume),audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+d)}
+    function comicSound(kind="boing"){
+      const notes={boing:[310,590,.15,"sine"],coin:[880,1320,.18,"triangle"],hit:[190,80,.23,"sawtooth"],troll:[520,180,.28,"square"],win:[660,990,.32,"triangle"],ouch:[220,115,.19,"triangle"]}[kind]||[440,220,.15,"sine"];
+      tone(notes[0],notes[2]/2,notes[3],.09);setTimeout(()=>tone(notes[1],notes[2]/2,notes[3],.08),notes[2]*250);
+    }
+    function levelName(n){return n===50?"La audiencia del Notario Supremo":levelNames[(n-1)%levelNames.length]+(n>10?` · expediente ${n}`:"")}
+    function buildLevel(n){
+      platforms=[];hazards=[];enemies=[];coins=[];trolls=[];particles=[];boss=null;bossHits=0;
+      const difficulty=n;
+      const endTile=92+n*3;
+      worldWidth=endTile*T;
+      let xTile=0, gapNo=0;
+      platforms.push({x:0,y:GROUND,w:8*T,h:160,type:"ground"});
+      xTile=8;
+      while(xTile<endTile-9){
+        const run=6+Math.floor(Math.random()*5);
+        const endRun=Math.min(endTile-9,xTile+run);
+        platforms.push({x:xTile*T,y:GROUND,w:(endRun-xTile)*T,h:160,type:"ground"});
+        if(Math.random()<.54&&endRun<endTile-11){
+          const index=Math.max(xTile+1,endRun-Math.floor(Math.random()*3)-2);
+          const spikeW=Math.random()<difficulty/65?2:1;
+          hazards.push({x:index*T,y:GROUND-17,w:spikeW*T,h:17,type:"spikes"});
+        }
+        xTile=endRun;
+        if(xTile>=endTile-10)break;
+        const gap=1+Math.min(3,Math.floor(difficulty/17))+Math.floor(Math.random()*2);
+        gapNo++;
+        if(difficulty>5&&gapNo%4===0){
+          const fakeX=xTile*T+T;
+          platforms.push({x:fakeX,y:GROUND-55,w:T*1.35,h:14,type:"fake",active:true});
+          trolls.push({x:fakeX,y:GROUND-92,text:"PARECE SEGURO"});
+        }
+        if(gapNo%3===0){
+          const platY=GROUND-(95+Math.random()*30);
+          platforms.push({x:(xTile+1)*T,y:platY,w:Math.max(T*1.2,(gap-1)*T),h:13,type:"platform"});
+          for(let c=0;c<3;c++)coins.push({x:(xTile+1.5+c*.7)*T,y:platY-30,taken:false,fake:false});
+        }
+        xTile+=gap;
+        const safeRun=5+Math.floor(Math.random()*5);
+        if(difficulty>9&&gapNo%4===1){
+          const trollX=(xTile+1)*T;
+          trolls.push({x:trollX,y:GROUND-55,text:"CONTROLES AL REVÉS"});
+          trolls[trolls.length-1].zoneW=4*T;
+          trolls[trolls.length-1].reverse=true;
+        }
+        if(difficulty>3&&gapNo%5===2){
+          const springX=(xTile+2)*T;
+          platforms.push({x:springX,y:GROUND-10,w:32,h:10,type:"spring"});
+        }
+        if(Math.random()<.23){
+          const coinX=(xTile+2+Math.random()*2)*T;
+          coins.push({x:coinX,y:GROUND-75,taken:false,fake:Math.random()<difficulty/120});
+        }
+        if(difficulty>12&&gapNo%6===0){
+          const trollX=(xTile+2)*T;
+          trolls.push({x:trollX,y:GROUND-90,text:"META FALSA"});
+        }
+        const actualEnd=Math.min(endTile-9,xTile+safeRun);
+        platforms.push({x:xTile*T,y:GROUND,w:(actualEnd-xTile)*T,h:160,type:"ground"});
+        if(difficulty>2&&Math.random()<.35){
+          const ex=(xTile+2+Math.random()*Math.max(1,safeRun-3))*T;
+          enemies.push({x:ex,y:GROUND-31,w:30,h:30,vx:Math.random()<.5?-55:55,hp:1,type:Math.random()<.5?"duck":"jelly",alive:true});
+        }
+        if(difficulty>15&&gapNo%7===0){
+          const ex=(xTile+3)*T;
+          enemies.push({x:ex,y:GROUND-31,w:34,h:30,vx:-48,hp:2,type:"duck",alive:true});
+        }
+        xTile=actualEnd;
+      }
+      platforms.push({x:(endTile-10)*T,y:GROUND,w:11*T,h:160,type:"ground"});
+      const goalX=worldWidth-145;
+      if(n===50){
+        boss={x:goalX-160,y:GROUND-105,w:78,h:92,hp:6,maxHp:6,clock:0,stamp:null};
+        trolls.push({x:boss.x-100,y:GROUND-130,text:"JEFE FINAL: NOTARIO"});
+      }else{
+        trolls.push({x:goalX,y:GROUND-94,text:"META"});
+      }
+      for(let i=0;i<Math.min(7,Math.floor(n/8));i++){
+        const tx=(endTile-15-i*7)*T;
+        if(tx>80)trolls.push({x:tx,y:GROUND-89,text:["¡FIRMA AQUÍ!","NO MIRES ABAJO","ESTO NO ES UN TUTORIAL"][i%3]});
+      }
+      checkpoint=0;
+      player={x:52,y:GROUND-42,w:34,h:40,vx:0,vy:0,onGround:false,face:1,invuln:0};
+      camera=0;distance=0;coinsGot=0;lives=3;elapsed=0;flashTimer=0;shake=0;finished=false;paused=false;
+    }
+    function startLevel(n){
+      selected=n;level=n;buildLevel(n);scene="game";jumpQueued=false;
+      byId("menu").classList.add("hidden");byId("game").classList.remove("hidden");byId("end").classList.add("hidden");
+      byId("level-title").textContent=`NIVEL ${n} · ${levelName(n)}`;
+      byId("hint").textContent=n%10===0?"Cada décimo nivel tiene una mecánica sorpresa.": "¡Recupera los zapatos!";
+      initAudio();tone(500,.1,"triangle");refreshHUD();
+    }
+    function refreshHUD(){
+      byId("lives").textContent="♥".repeat(Math.max(0,lives))+"♡".repeat(Math.max(0,3-lives));
+      byId("coins").textContent=coinsGot;
+      const percent=Math.max(0,Math.min(100,distance/(worldWidth-90)*100));
+      byId("progress").style.width=`${percent}%`;byId("goal-label").textContent=`META · ${Math.floor(percent)}%`;
+    }
+    function flash(text){
+      const el=byId("troll-flash");el.textContent=text;el.classList.remove("show");void el.offsetWidth;el.classList.add("show");
+      wrap.classList.remove("shake");void wrap.offsetWidth;wrap.classList.add("shake");shake=.4;comicSound("troll");
+    }
+    function spawnParticles(x,y,color="#ffcf54",count=7){
+      for(let i=0;i<count;i++)particles.push({x,y,vx:(Math.random()-.5)*190,vy:-Math.random()*210,life:.45+Math.random()*.25,color});
+    }
+    function collide(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
+    function hurt(){
+      if(player.invuln>0)return;lives--;player.invuln=1.1;player.vy=-310;player.vx=-player.face*150;comicSound("ouch");flash(["¡AY, MIS TRÁMITES!","¡ESO NO ESTABA EN EL MAPA!","RECLAMACIÓN ENVIADA"][Math.floor(Math.random()*3)]);
+      if(lives<=0)finish(false);
+    }
+    function update(dt){
+      if(scene!=="game"||paused||finished)return;
+      elapsed+=dt;player.invuln=Math.max(0,player.invuln-dt);
+      const reverse=trolls.some(t=>t.reverse&&player.x>t.x&&player.x<t.x+t.zoneW);
+      let dir=(KEYS.has("ArrowRight")||KEYS.has("d")||KEYS.has("D")?1:0)-(KEYS.has("ArrowLeft")||KEYS.has("a")||KEYS.has("A")?1:0);
+      if(reverse)dir*=-1;
+      const runSpeed=210+Math.min(100,level*1.5);
+      player.vx+=(dir*runSpeed-player.vx)*Math.min(1,dt*11);
+      if(dir)player.face=dir;
+      player.x+=player.vx*dt;
+      if(player.x<0){player.x=0;player.vx=0}
+      if(jumpQueued&&player.onGround){player.vy=-555;player.onGround=false;comicSound("boing");}
+      jumpQueued=false;
+      const prevY=player.y;
+      player.vy+=1450*dt;
+      player.y+=player.vy*dt;
+      player.onGround=false;
+      for(const p of platforms){
+        if(p.active===false)continue;
+        if(player.x+player.w>p.x&&player.x<p.x+p.w&&prevY+player.h<=p.y+9&&player.y+player.h>=p.y&&player.vy>=0){
+          player.y=p.y-player.h;player.vy=0;player.onGround=true;
+          if(p.type==="fake"){p.active=false;flash("¡ERA DE CARTÓN!");}
+          if(p.type==="spring"){player.vy=-840;player.onGround=false;flash("MUELLE DE LA DISCORDIA");}
+          if(p.type==="ground"&&player.x>checkpoint+500)checkpoint=player.x-90;
+        }
+      }
+      if(player.y>H+70){
+        lives--;comicSound("hit");
+        if(lives<=0){finish(false);return}
+        player.x=checkpoint;player.y=GROUND-120;player.vy=0;player.invuln=1.4;camera=Math.max(0,player.x-250);flash("¡REAPARICIÓN ADMINISTRATIVA!");
+      }
+      for(const e of enemies){
+        if(!e.alive)continue;e.x+=e.vx*dt;
+        const range=platforms.find(p=>p.type==="ground"&&e.x>=p.x&&e.x<p.x+p.w);
+        if(!range||e.x<range.x||e.x+e.w>range.x+range.w)e.vx*=-1;
+        if(collide(player,e)){
+          if(player.vy>80&&prevY+player.h<e.y+12){e.hp--;player.vy=-380;spawnParticles(e.x,e.y,"#a4f6a0",8);comicSound("boing");if(e.hp<=0)e.alive=false}
+          else hurt();
+        }
+      }
+      for(const h of hazards)if(collide(player,{x:h.x+5,y:h.y+6,w:h.w-10,h:h.h-3})){hurt();}
+      for(const c of coins){
+        if(c.taken)continue;
+        const box={x:c.x-12,y:c.y-12,w:24,h:24};
+        if(collide(player,box)){
+          c.taken=true;
+          if(c.fake){lives--;flash("MONEDA FALSA. QUÉ NIVEL.");comicSound("hit");if(lives<=0){finish(false);return}}
+          else{coinsGot++;comicSound("coin");spawnParticles(c.x,c.y,"#fff08c",8)}
+        }
+      }
+      if(boss){
+        boss.clock+=dt;
+        if(boss.stamp&&collide(player,boss.stamp))hurt();
+        if(boss.clock>2.7&&boss.stamp===null){boss.clock=0;boss.stamp={x:player.x+260,y:GROUND-42,w:38,h:38,life:2};}
+        if(boss.stamp){boss.stamp.x-=100*dt;boss.stamp.life-=dt;if(boss.stamp.life<=0)boss.stamp=null}
+        if(collide(player,boss)){
+          if(player.vy>80&&prevY+player.h<boss.y+20){boss.hp--;bossHits++;player.vy=-470;spawnParticles(boss.x+boss.w/2,boss.y,"#ffe474",12);comicSound("boing");flash("¡SELLO RECHAZADO!")}
+          else hurt();
+          if(boss.hp<=0){boss=null;flash("NOTARIO DESPEDIDO");}
+        }
+      }
+      if(player.x>worldWidth-125&&(!boss||boss.hp<=0)){finish(true);return}
+      camera=Math.max(0,Math.min(worldWidth-W,player.x-270));
+      distance=Math.max(distance,player.x/10);bestDistance=Math.max(bestDistance,distance);
+      for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=250*dt;p.life-=dt}
+      particles=particles.filter(p=>p.life>0);
+      if(flashTimer>0)flashTimer-=dt;
+      if(shake>0)shake=Math.max(0,shake-dt);
+      refreshHUD();
+    }
+    function finish(win){
+      if(finished)return;finished=true;scene="end";
+      if(win){bestLevel=Math.max(bestLevel,Math.min(51,level+1));comicSound("win");}
+      else comicSound("hit");
+      save();refreshMenu();
+      byId("end-title").textContent=win?(level===50?"¡RICARDO SALVÓ LA FIESTA!":"¡Nivel superado!"):"¡El papeleo te derrotó!";
+      byId("end-emoji").textContent=win?"🕺":"📄";
+      byId("end-copy").textContent=win?(level===50?"El Notario Supremo ha sido sellado. Los zapatos son libres. La fiesta lleva 7 horas esperándote.":`Nivel ${level} completado. Sellos recogidos: ${coinsGot}. El siguiente expediente ya está abierto.`):`Llegaste al ${Math.floor(distance)} m y recogiste ${coinsGot} sellos. El Ministerio no acepta excusas, pero sí reintentos.`;
+      byId("next").classList.toggle("hidden",!win||level>=50);
+      byId("retry").textContent=win&&level===50?"JUGAR OTRA VEZ":"REINTENTAR";
+      byId("end").classList.remove("hidden");
+    }
+    function worldPoint(x,y){return{x:x-camera,y}}
+    function drawBackground(){
+      const palette=Math.floor((level-1)/10)%5;
+      const skies=[["#735073","#efaf84"],["#496b76","#c5d897"],["#6b4c85","#ecaaab"],["#31566e","#94d4c0"],["#79455f","#ffd379"]];
+      const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,skies[palette][0]);g.addColorStop(1,skies[palette][1]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+      for(let i=0;i<8;i++){
+        const bx=((i*173-camera*.18)%(W+180)+W+180)%(W+180)-90,by=170+(i%3)*35;
+        ctx.fillStyle="#fff6d012";ctx.beginPath();ctx.ellipse(bx,by,90,22,0,0,Math.PI*2);ctx.fill();
+      }
+      ctx.fillStyle="#2a2139";ctx.fillRect(0,GROUND+18,H,200);
+      ctx.fillStyle="#22182c";ctx.fillRect(0,GROUND+22,W,H-GROUND);
+      ctx.fillStyle="#ffd283";ctx.fillRect(0,GROUND+16,W,4);
+    }
+    function drawWorld(){
+      ctx.save();
+      if(shake>0)ctx.translate((Math.random()-.5)*shake*22,(Math.random()-.5)*shake*16);
+      drawBackground();
+      for(const p of platforms){
+        if(p.active===false)continue;
+        const q=worldPoint(p.x,p.y);if(q.x>W||q.x+p.w<0)continue;
+        let fill=p.type==="fake"?"#d3a9d8":p.type==="spring"?"#8af5c3":p.type==="platform"?"#c98e69":"#53405b";
+        ctx.fillStyle=fill;ctx.fillRect(q.x,q.y,p.w,p.h);
+        ctx.fillStyle=p.type==="ground"?"#edb16e":"#fff0c8";ctx.fillRect(q.x,q.y,p.w,p.type==="ground"?7:4);
+        if(p.type==="ground"){
+          ctx.fillStyle="#74506b";for(let tx=Math.floor(q.x/T)*T;tx<q.x+p.w;tx+=T){if(tx>q.x-4&&tx<W)ctx.fillRect(tx,q.y+10,1,p.h-10)}
+        }
+        if(p.type==="fake"){ctx.fillStyle="#fff4";ctx.font="bold 8px system-ui";ctx.fillText("???",q.x+5,q.y-4)}
+        if(p.type==="spring"){ctx.strokeStyle="#cfffe4";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(q.x+4,q.y+5);ctx.lineTo(q.x+9,q.y-3);ctx.lineTo(q.x+14,q.y+5);ctx.lineTo(q.x+19,q.y-3);ctx.lineTo(q.x+24,q.y+5);ctx.stroke()}
+      }
+      for(const h of hazards){
+        const q=worldPoint(h.x,h.y);if(q.x>W||q.x+h.w<0)continue;
+        const n=Math.max(1,Math.floor(h.w/22));for(let i=0;i<n;i++){const xx=q.x+i*(h.w/n);ctx.fillStyle="#e95d72";ctx.beginPath();ctx.moveTo(xx,h.y+h.h);ctx.lineTo(xx+h.w/n/2,h.y);ctx.lineTo(xx+h.w/n,h.y+h.h);ctx.closePath();ctx.fill();ctx.strokeStyle="#ffb5a0";ctx.stroke()}
+      }
+      for(const c of coins){if(c.taken)continue;const q=worldPoint(c.x,c.y);if(q.x<-20||q.x>W+20)continue;ctx.fillStyle=c.fake?"#c3c0bd":"#ffdc62";ctx.beginPath();ctx.ellipse(q.x,q.y,10,13,Math.sin(elapsed*3+c.x)*.2,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#fff4b8";ctx.stroke();ctx.fillStyle="#885d3a";ctx.font="bold 10px system-ui";ctx.textAlign="center";ctx.fillText(c.fake?"?":"★",q.x,q.y+4);ctx.textAlign="left"}
+      for(const e of enemies){if(!e.alive)continue;const q=worldPoint(e.x,e.y);if(q.x<-50||q.x>W+50)continue;drawEnemy(e,q)}
+      if(boss)drawBoss();
+      for(const t of trolls){const q=worldPoint(t.x,t.y);if(q.x<-170||q.x>W+170)continue;ctx.save();ctx.translate(q.x,q.y);ctx.rotate(-.05);ctx.fillStyle=t.text==="META"?"#7edc9e":"#fff0a0";ctx.fillRect(-6,-37,5,39);ctx.fillStyle=t.text==="META"?"#49a66f":"#dc8b67";ctx.beginPath();ctx.roundRect(0,-39,Math.min(180,30+t.text.length*7),30,6);ctx.fill();ctx.fillStyle="#291a2a";ctx.font="bold 10px system-ui";ctx.fillText(t.text,8,-20);ctx.restore()}
+      drawPlayer();
+      for(const p of particles){const q=worldPoint(p.x,p.y);ctx.globalAlpha=Math.max(0,p.life/.7);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(q.x,q.y,4,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1}
+      if(paused){ctx.fillStyle="#090612bd";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fff4d1";ctx.textAlign="center";ctx.font="1000 42px system-ui";ctx.fillText("PAUSA",W/2,H/2);ctx.textAlign="left"}
+      ctx.restore();
+    }
+    function drawEnemy(e,q){
+      ctx.save();ctx.translate(q.x+e.w/2,q.y+e.h/2);
+      if(e.type==="duck"){
+        ctx.fillStyle="#f1ca59";ctx.beginPath();ctx.ellipse(0,3,16,12,0,0,Math.PI*2);ctx.fill();ctx.fillStyle="#ff8d51";ctx.beginPath();ctx.moveTo(11,2);ctx.lineTo(22,5);ctx.lineTo(11,8);ctx.fill();ctx.fillStyle="#211a29";ctx.beginPath();ctx.arc(4,-3,2,0,Math.PI*2);ctx.fill();ctx.fillStyle="#fff4d1";ctx.font="bold 8px system-ui";ctx.fillText("TAX",-13,-17)
+      }else{
+        ctx.fillStyle="#8be7bc";ctx.beginPath();ctx.arc(0,0,14,0,Math.PI*2);ctx.fill();ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(-5,-3,4,0,Math.PI*2);ctx.arc(5,-3,4,0,Math.PI*2);ctx.fill();ctx.fillStyle="#282036";ctx.beginPath();ctx.arc(-5,-3,1.5,0,Math.PI*2);ctx.arc(5,-3,1.5,0,Math.PI*2);ctx.fill()
+      }
+      ctx.restore();
+    }
+    function drawBoss(){
+      const q=worldPoint(boss.x,boss.y);
+      ctx.save();ctx.fillStyle="#5c5364";ctx.beginPath();ctx.roundRect(q.x,q.y,boss.w,boss.h,14);ctx.fill();ctx.strokeStyle="#ffdc68";ctx.lineWidth=3;ctx.stroke();
+      ctx.fillStyle="#231b2b";ctx.fillRect(q.x+13,q.y+16,boss.w-26,32);ctx.fillStyle="#ff6d8e";ctx.beginPath();ctx.arc(q.x+28,q.y+32,7,0,Math.PI*2);ctx.arc(q.x+boss.w-28,q.y+32,7,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle="#ffe295";ctx.fillRect(q.x+17,q.y+60,boss.w-34,6);
+      ctx.fillStyle="#271b2a";ctx.fillRect(q.x+2,q.y-15,boss.w-4,7);ctx.fillStyle="#ff768b";ctx.fillRect(q.x+2,q.y-15,(boss.w-4)*boss.hp/boss.maxHp,7);
+      ctx.fillStyle="#fff4d2";ctx.font="bold 9px system-ui";ctx.textAlign="center";ctx.fillText(`NOTARIO ${boss.hp}/${boss.maxHp}`,q.x+boss.w/2,q.y-20);ctx.textAlign="left";
+      if(boss.stamp){const s=worldPoint(boss.stamp.x,boss.stamp.y);ctx.fillStyle="#e7526f";ctx.save();ctx.translate(s.x,s.y);ctx.rotate(.1);ctx.fillRect(0,0,boss.stamp.w,boss.stamp.h);ctx.fillStyle="#fff2df";ctx.font="bold 7px system-ui";ctx.fillText("RECHAZADO",2,22);ctx.restore()}
+      ctx.restore();
+    }
+    function drawPlayer(){
+      const q=worldPoint(player.x,player.y);ctx.save();
+      if(player.invuln>0&&Math.floor(elapsed*14)%2===0)ctx.globalAlpha=.4;
+      ctx.fillStyle="#170e1e55";ctx.beginPath();ctx.ellipse(q.x+17,GROUND+4,20,5,0,0,Math.PI*2);ctx.fill();
+      if(ricardo.complete&&ricardo.naturalWidth)ctx.drawImage(ricardo,q.x-8,q.y-14,50,54);
+      else{ctx.fillStyle="#b93b62";ctx.beginPath();ctx.arc(q.x+17,q.y+15,18,0,Math.PI*2);ctx.fill()}
+      ctx.fillStyle="#ffe276";ctx.font="bold 9px system-ui";ctx.textAlign="center";ctx.fillText("¡VAMOS!",q.x+17,q.y-19);ctx.textAlign="left";ctx.restore();
+    }
+    function frame(now){
+      if(!frameTime)frameTime=now;const dt=Math.min(.035,(now-frameTime)/1000);frameTime=now;
+      update(dt);if(scene==="game")drawWorld();requestAnimationFrame(frame);
+    }
+    function togglePause(){if(scene!=="game"||finished)return;paused=!paused;byId("pause").textContent=paused?"▶":"Ⅱ"}
+    byId("play").addEventListener("click",()=>startLevel(bestLevel));
+    byId("options").addEventListener("click",()=>byId("options-modal").classList.remove("hidden"));
+    byId("close-options").addEventListener("click",()=>byId("options-modal").classList.add("hidden"));
+    byId("volume").addEventListener("input",e=>{volume=Number(e.target.value);muted=volume===0;refreshMenu();save()});
+    byId("sound").addEventListener("click",()=>{muted=!muted;if(!muted&&volume===0)volume=.45;refreshMenu();save();if(!muted){initAudio();tone(600,.08)}});
+    byId("pause").addEventListener("click",togglePause);
+    byId("menu-btn").addEventListener("click",()=>{if(confirm("¿Dejar este nivel? El progreso desbloqueado no se pierde.")){scene="menu";paused=false;byId("game").classList.add("hidden");byId("menu").classList.remove("hidden");refreshMenu()}});
+    byId("next").addEventListener("click",()=>startLevel(Math.min(50,level+1)));
+    byId("retry").addEventListener("click",()=>startLevel(level));
+    byId("to-menu").addEventListener("click",()=>{byId("end").classList.add("hidden");scene="menu";byId("game").classList.add("hidden");byId("menu").classList.remove("hidden");refreshMenu()});
+    document.querySelectorAll("[data-move]").forEach(b=>{const key=Number(b.dataset.move)<0?"ArrowLeft":"ArrowRight";b.addEventListener("pointerdown",e=>{e.preventDefault();KEYS.add(key)});["pointerup","pointerleave","pointercancel"].forEach(n=>b.addEventListener(n,()=>KEYS.delete(key)))});
+    byId("jump-touch").addEventListener("pointerdown",e=>{e.preventDefault();jumpQueued=true});
+    window.addEventListener("keydown",e=>{
+      if(["ArrowLeft","ArrowRight","ArrowUp"," "].includes(e.key))e.preventDefault();KEYS.add(e.key);
+      if([" ","ArrowUp","w","W"].includes(e.key)&&!e.repeat)jumpQueued=true;
+      if((e.key==="Escape"||e.key.toLowerCase()==="p")&&scene==="game")togglePause();
+    });
+    window.addEventListener("keyup",e=>KEYS.delete(e.key));window.addEventListener("blur",()=>KEYS.clear());
+    refreshMenu();requestAnimationFrame(frame);
+  })();
+  </script>
+</body>
+</html>
